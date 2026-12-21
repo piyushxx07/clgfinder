@@ -1,0 +1,41 @@
+.marketing-page{min-height:100vh;display:flex;flex-direction:column;background:var(--cream)}
+.marketing-topbar{position:relative;z-index:2}
+.marketing-actions{display:flex;gap:10px;align-items:center}
+.marketing-actions .nav-cta{font-size:var(--type-caption)}
+.marketing-hero{max-width:1120px;width:100%;margin:0 auto;padding:112px 34px 100px;text-align:center}
+.marketing-hero .eyebrow{margin-bottom:20px}
+.marketing-hero h1{max-width:850px;margin:0 auto 22px;font-size:var(--type-display);font-weight:500;line-height:1.04;letter-spacing:-3.8px}
+.marketing-hero h1 em{font-family:var(--serif);font-weight:500;color:#667682;letter-spacing:-2.4px}
+.marketing-hero>p:not(.eyebrow){max-width:650px;margin:0 auto;color:#676C70;font-size:var(--type-body);line-height:1.8}
+.marketing-hero-actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px}
+.marketing-text-link,.student-home-link{color:#566774;font-size:var(--type-caption);text-decoration:underline;text-underline-offset:4px}
+.marketing-features{padding:76px max(7%,calc((100% - 1120px)/2));background:#313E48;color:white}
+.marketing-features>.eyebrow{color:#91BDDD}
+.marketing-features h2,.marketing-how h2{margin:15px 0 34px;font-size:var(--type-section);font-weight:500;letter-spacing:-1.6px}
+.marketing-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.marketing-feature-grid article{min-height:210px;padding:22px 19px;background:#ffffff0d;border:1px solid #ffffff24}
+.marketing-feature-grid article>span{font:var(--type-caption) var(--mono);color:#91BDDD}
+.marketing-feature-grid h3{margin:24px 0 10px;font-size:var(--type-body);font-weight:600}
+.marketing-feature-grid p{margin:0;color:#CED4D8;font-size:var(--type-caption);line-height:1.7}
+.marketing-how{max-width:1120px;width:100%;margin:0 auto;padding:82px 34px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.marketing-how .eyebrow{color:#9a785e}
+.marketing-how h2{margin-bottom:0}
+.marketing-how ol{margin:0;padding:0;list-style:none}
+.marketing-how li{display:grid;gap:5px;padding:16px 0;border-bottom:1px solid var(--line)}
+.marketing-how li strong{font-size:var(--type-caption)}
+.marketing-how li span{color:#747C81;font-size:var(--type-caption);line-height:1.6}
+.marketing-footer{min-height:74px;margin-top:auto;padding:16px max(7%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--line);color:#878D91;font-size:var(--type-caption)}
+.marketing-footer .brand{color:var(--ink)}
+.student-workspace{min-height:100vh;background:var(--cream)}
+.student-workspace-header{min-height:70px;padding:0 7.2%;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #e7e6de}
+.student-workspace-header>span{font:var(--type-caption) var(--mono);letter-spacing:1px;color:#7E8991}
+.student-workspace-intro{padding:40px 9% 36px}
+.student-workspace-intro .eyebrow{margin-bottom:12px}
+.student-workspace-intro h1{margin:0 0 10px;font-size:var(--type-section);font-weight:500;letter-spacing:-2px}
+.student-workspace-intro h1 em{font-family:var(--serif);font-weight:500;color:#667682}
+.student-workspace-intro>p:last-child{max-width:620px;margin:0;color:#71777B;font-size:var(--type-caption);line-height:1.7}
+.student-workspace-state{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;background:var(--cream);color:#535E66;font-size:var(--type-caption);text-align:center}
+.student-workspace-state [role=alert]{max-width:500px;line-height:1.7}
+.student-workspace-state .button{min-width:0}
+@media(max-width:850px){.marketing-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.marketing-topbar{height:auto;min-height:65px;padding:12px 5%;gap:10px}.marketing-actions{gap:7px}.marketing-actions .nav-cta{padding:9px 10px;font-size:var(--type-caption)}.marketing-hero{padding:80px 22px 72px}.marketing-hero h1{letter-spacing:-2.8px}.marketing-hero>p:not(.eyebrow){font-size:var(--type-caption)}.marketing-hero-actions{flex-direction:column;gap:16px}.marketing-features{padding:60px 6%}.marketing-feature-grid{grid-template-columns:1fr}.marketing-feature-grid article{min-height:0}.marketing-feature-grid h3{margin-top:16px}.marketing-how{padding:60px 7%;grid-template-columns:1fr;gap:24px}.marketing-footer{align-items:flex-start;flex-direction:column;padding:18px 6%}.student-workspace-header{padding:0 5%;min-height:64px}.student-workspace-header>span{display:none}.student-workspace-intro{padding:32px 6%}.student-workspace .finder-section{padding:60px 5%}.student-workspace .assistant-section{padding:60px 7%}}

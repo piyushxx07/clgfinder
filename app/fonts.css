@@ -1,0 +1,126 @@
+:root {
+  --ink: #263b50;
+  --muted: #6b8194;
+  --cream: #f2f8fc;
+  --paper: #fff;
+  --primary: #397fae;
+  --accent: #d8eefb;
+  --line: #dce8f1;
+  --sans: var(--font-poppins, Arial, sans-serif);
+  --mono: var(--font-poppins, Arial, sans-serif);
+  --serif: var(--font-poppins, Arial, sans-serif);
+  --type-caption: 0.875rem;
+  --type-body: 1rem;
+  --type-title-sm: 1.125rem;
+  --type-title: 1.25rem;
+  --type-section: clamp(1.5rem, 3vw, 2rem);
+  --type-heading: 2rem;
+  --type-display: clamp(2rem, 4vw, 2.5rem);
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--type-body);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.marketing-hero h1,
+.hero h1,
+.auth-shell h1,
+.admin-shell h1,
+.dashboard-panel h1,
+.student-workspace-intro h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-playwrite-za), cursive;
+  font-size: 0.88em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.brand {
+  gap: 3px;
+}
+
+.brand .brand-mark {
+  margin-right: 2px;
+}
+
+.finder-section {
+  background: #e5f2fa;
+  color: #263b50;
+}
+
+.finder-section .eyebrow-light {
+  color: #66839a;
+}
+
+.finder-section .section-heading h2 em {
+  color: #397fae;
+}
+
+.finder-section .section-heading > p {
+  color: #687f92;
+}
+
+.marketing-features {
+  background: #e5f2fa;
+  color: #263b50;
+}
+
+.marketing-features > .eyebrow {
+  color: #567f9e;
+}
+
+.marketing-feature-grid article {
+  border-color: #d6e7f3;
+  background: #fff;
+}
+
+.marketing-feature-grid p {
+  color: #687f92;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dashboard-brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #397fae;
+  box-shadow: 0 5px 12px #397fae2b;
+  color: white;
+}
+
+.dashboard-brand-mark svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.dashboard-role-badge {
+  background: #dceffc;
+  color: #176da8;
+}
