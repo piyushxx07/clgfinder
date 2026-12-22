@@ -4,7 +4,7 @@ A learning project for Indian B.Tech college discovery with Next.js, React, Pyth
 
 ## Run locally
 
-Requirements: Node.js 20.9+ and Python 3.10+. The current pinned Pydantic version supports Python 3.14 on Windows.
+Requirements: Node.js 22.19+ and Python 3.10+. The current pinned Pydantic version supports Python 3.14 on Windows. Node 22.19+ is required by the Cloudflare Wrangler deployment toolchain.
 
 1. Install frontend packages: `npm install`
 2. Create a Python environment and install API requirements:
@@ -29,7 +29,7 @@ To enable live voice chat, copy `backend\.env.example` to `backend\.env.local` a
 
 ## Supabase PDF knowledge library
 
-1. Create a Supabase project, enable email/password and anonymous sign-ins, and require email confirmation for permanent accounts. In the Supabase SQL Editor, run the migrations in order: [`20260122000000_college_pdf_rag.sql`](./supabase/migrations/20260122000000_college_pdf_rag.sql), [`20260608000000_admin_settings.sql`](./supabase/migrations/20260608000000_admin_settings.sql), [`20261205000000_grant_rag_service_role.sql`](./supabase/migrations/20261205000000_grant_rag_service_role.sql), [`20261205150000_assistant_chat_memory.sql`](./supabase/migrations/20261205150000_assistant_chat_memory.sql), [`20261205220000_college_interest_requests.sql`](./supabase/migrations/20261205220000_college_interest_requests.sql), and [`20261205230000_ai_answer_cache.sql`](./supabase/migrations/20261205230000_ai_answer_cache.sql).
+1. Create a Supabase project, enable email/password and anonymous sign-ins, and require email confirmation for permanent accounts. In the Supabase SQL Editor, run the migrations in order: [`20260122000000_college_pdf_rag.sql`](./supabase/migrations/20260122000000_college_pdf_rag.sql), [`20260608000000_admin_settings.sql`](./supabase/migrations/20260608000000_admin_settings.sql), [`20261205000000_grant_rag_service_role.sql`](./supabase/migrations/20261205000000_grant_rag_service_role.sql), [`20261205150000_assistant_chat_memory.sql`](./supabase/migrations/20261205150000_assistant_chat_memory.sql), [`20261205220000_college_interest_requests.sql`](./supabase/migrations/20261205220000_college_interest_requests.sql), [`20261205230000_ai_answer_cache.sql`](./supabase/migrations/20261205230000_ai_answer_cache.sql), and [`20261222013500_allow_completed_college_interest_requests.sql`](./supabase/migrations/20261222013500_allow_completed_college_interest_requests.sql).
 2. Copy the project URL and publishable key into the root `.env.local` as `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The publishable key is intended for browser use; never put the secret key in the Next.js environment.
 3. Add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and `GEMINI_API_KEY` to `backend\.env.local`. Set `RAG_ADMIN_EMAILS` to a comma-separated admin allowlist; the example config includes `piyushkumaryadav2027@gmail.com`. Keep the Supabase secret key and Gemini key only on the backend.
 4. Restart Next.js and FastAPI. The public home page explains the product. Students can choose **Log in / Sign up** and enter only a name to access the student workspace. Anonymous accounts are tied to the current browser and cannot be recovered after signing out or clearing browser data; a name is not verified identity. Students can use **Delete account & data** in the student navigation to permanently remove their account, saved conversation memory, college interest requests, and any existing private PDFs and indexed passages. Only authorized admins can upload PDFs.
@@ -68,7 +68,7 @@ The model does **not** need to be trained or fine-tuned for this feature. PDF te
 3. Edit the scoring weights and compare results. Add tests for empty preferences, budget boundaries, invalid requests, and location matching when ready.
 4. Apply the Supabase SQL schema and replace the JSON catalog with PostgreSQL queries; add sign-in and saved preferences.
 5. The assistant uses Gemini with a system prompt, catalog and PDF retrieval, and account-scoped conversation memory for signed-in students. Older turns are summarized; students can pause or clear memory from the chat. Memory requires the latest Supabase migration. Without a Gemini key, the assistant returns a factual catalog summary. See `docs/AI_PRODUCT_SCOPE.md` for the user-facing product goal and later AI stages.
-6. Deploy the frontend to Cloudflare Pages and the Python API to a separate Python-capable host. Configure CORS and environment variables for the deployed domains. Verify current free-tier limits before deployment.
+6. Deploy the Next.js frontend to Cloudflare Workers with OpenNext and the Python API to a separate Python-capable host. See the [Cloudflare Workers deployment guide](./docs/DEPLOY_CLOUDFLARE_WORKERS.md) for the supported commands, build/runtime variables, and CORS setup.
 
 ## Next.js curriculum
 

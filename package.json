@@ -2,19 +2,26 @@
   "name": "college-finder",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --keep-vars",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@deepgram/react": "^0.2.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.57.4",
     "lucide-react": "^1.94.0",
-    "next": "^16.5.0",
+    "next": "^16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -24,7 +31,8 @@
     "@types/react-dom": "^19.2.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.0.0",
-    "eslint-config-next": "^16.5.0",
-    "typescript": "^5.5.0"
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5.5.0",
+    "wrangler": "^4.176.2"
   }
 }

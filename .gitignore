@@ -4,4 +4,7 @@ __pycache__/
 .venv/
 .env
 .env.local
+.dev.vars
+.open-next/
+.wrangler/
 *.pyc
